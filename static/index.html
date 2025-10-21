@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Memo Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Legal Memo Generator</h1>
+            <p class="subtitle">AI-Powered Legal Analysis with GPT-5</p>
+        </header>
+
+        <main>
+            <section class="query-section">
+                <h2>Enter Your Legal Query</h2>
+                <textarea
+                    id="queryInput"
+                    placeholder="Describe your legal situation or question in detail. For example: 'What are the legal implications of terminating an employee for cause in California?' or 'Can a landlord evict a tenant without notice in New York?'"
+                    rows="6"
+                ></textarea>
+                <button id="generateBtn" onclick="generateMemo()">Generate Legal Memo</button>
+            </section>
+
+            <div id="loadingContainer" class="loading-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your query with GPT-5 (High Reasoning Mode)...</p>
+                <p class="loading-subtext">This may take 1-2 minutes as the AI conducts thorough legal research</p>
+            </div>
+
+            <div id="errorContainer" class="error-container" style="display: none;">
+                <h3>Error</h3>
+                <p id="errorMessage"></p>
+                <button onclick="dismissError()">Dismiss</button>
+            </div>
+
+            <section id="memoContainer" class="memo-container" style="display: none;">
+                <div class="memo-header">
+                    <h2>Legal Memorandum</h2>
+                    <button onclick="exportMemo()" class="export-btn">Export as PDF</button>
+                </div>
+
+                <div id="memoContent" class="memo-content">
+                    <!-- Memo will be inserted here -->
+                </div>
+
+                <div id="citationsContainer" class="citations-container">
+                    <h3>Web Sources</h3>
+                    <div id="citationsList"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI GPT-5 with Web Search</p>
+            <p class="disclaimer">This tool provides AI-generated legal analysis for informational purposes only.
+                It does not constitute legal advice. Consult with a qualified attorney for specific legal matters.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
